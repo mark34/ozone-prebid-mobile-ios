@@ -53,8 +53,8 @@ public class PrebidAdMobMediationBaseAdapter: NSObject, GoogleMobileAds.Mediatio
     // Added for tests
     static func latestTestedGMAVersion() -> GoogleMobileAds.VersionNumber {
         GoogleMobileAds.VersionNumber(
-            majorVersion: 12,
-            minorVersion: 5,
+            majorVersion: 13,
+            minorVersion: 11,
             patchVersion: 0
         )
     }

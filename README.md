@@ -1,35 +1,35 @@
 
-## Use Cocoapods?
+## Install with CocoaPods
 
-Easily include the Prebid Mobile SDK for your primary ad server in your Podfile
+For Ozone SDK 3.4.1 and later, install directly from the SDK repository. The
+release tag contains both the SDK code and `PrebidMobile.podspec`.
 
-```
-platform :ios, '12.0'
+```ruby
+platform :ios, '15.0'
 use_frameworks!
 
-target 'ozone20240129-news-all-ads' do
-    pod 'PrebidMobile', '3.0.2', :source => 'https://github.com/ozone-project/inapp-sdk-ios-podspec'
-    pod 'Google-Mobile-Ads-SDK', '11.1.0'
-    pod 'UsercentricsUI', '2.7.14'
-# for instream video:
-    pod 'GoogleAds-IMA-iOS-SDK', '~> 3.15.1', :source => 'https://github.com/CocoaPods/Specs.git'
-# added 20240312
-    pod 'GoogleAppMeasurement'
-    pod 'GoogleUtilities'
-    pod 'PromisesObjC'
-    pod 'nanopb'
+target 'YourApp' do
+  pod 'PrebidMobile',
+      :git => 'https://github.com/ozone-project/inapp-sdk-ios-code.git',
+      :tag => 'ozone-3.4.1'
 end
-
 ```
 
-## If you do not use Cocoapods
+Run `pod install`. If upgrading an app already locked to a previous Prebid
+version, use `pod update PrebidMobile` to update that dependency. Continue to use
+`import PrebidMobile` in Swift.
+
+The separate `inapp-sdk-ios-podspec` repository ends at 3.0.2. If your existing
+Prebid entry uses its `:source` URL, replace that entry with the Git dependency
+above. Keep the app's other dependencies in its Podfile.
+
+## Manual framework integration
 
 Contact us for a framework build you can manually import into your project (Universal Binary)
 
 ## Changes in this version
 
-- migrating Ozone changes to the latest code from updated PrebidMobile code
-- built from 3.0.2
+- Ported the Ozone changes from the 3.0.2 fork to Prebid Mobile 3.4.1.
 
 ## Code changes required compared to v2.2.0
 

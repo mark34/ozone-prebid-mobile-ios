@@ -1,14 +1,13 @@
 Pod::Spec.new do |s|
 
   s.name         = "PrebidMobile"
-  s.version      = "3.0.2"
-  s.summary      = "PrebidMobile is a lightweight framework that integrates directly with Prebid Server. This is a fork which integrates with the Ozone prebid server."
+  s.version      = "3.4.1"
+  s.summary      = "The Ozone fork of Prebid Mobile for iOS."
 
   s.description  = <<-DESC
-    Prebid-Mobile-SDK is a lightweight framework that integrates directly with Prebid Server to increase yield for publishers by adding more mobile buyers. This is a fork which
-integrates with the Ozone prebid server."
+    Prebid Mobile integrates with Prebid Server. This fork includes the changes required to use the Ozone auction endpoint.
     DESC
-  s.homepage     = "https://www.ozoneproject.com"
+  s.homepage     = "https://www.prebid.org"
 
 
   s.license      = { :type => "Apache License, Version 2.0", :text => <<-LICENSE
@@ -28,23 +27,22 @@ integrates with the Ozone prebid server."
     LICENSE
     }
 
-  s.author                 = { "Ozone Project (Prebid.org, Inc.)" => "engineering@ozoneproject.com" }
-  s.platform               = :ios, "12.0"
-  s.swift_version          = '5.0'
-# NOTE that our tags have to be called ozone-[M.m.b] because the [M.m.b] names are already taken by prebid upstream repo
-  s.source                 = { :git => "https://github.com/ozone-project/inapp-sdk-ios-code.git", :tag => "ozone-#{s.version}" }
-  s.xcconfig               = { :LIBRARY_SEARCH_PATHS => '$(inherited)',
-                               :OTHER_CFLAGS => '$(inherited)',
-                               :OTHER_LDFLAGS => '$(inherited)',
-                               :HEADER_SEARCH_PATHS => '$(inherited)',
-                               :FRAMEWORK_SEARCH_PATHS => '$(inherited)'
-                             }
+  s.author                 = { "Prebid.org, Inc." => "info@prebid.org" }
+  s.platform     	   = :ios, "15.0"
+  s.swift_version 	   = '5.0'
+  s.source      	   = { :git => "https://github.com/ozone-project/inapp-sdk-ios-code.git", :tag => "ozone-#{s.version}" }
+  s.xcconfig 		   = { :LIBRARY_SEARCH_PATHS => '$(inherited)',
+			       :OTHER_CFLAGS => '$(inherited)',
+			       :OTHER_LDFLAGS => '$(inherited)',
+			       :HEADER_SEARCH_PATHS => '$(inherited)',
+			       :FRAMEWORK_SEARCH_PATHS => '$(inherited)'
+			     }
   s.requires_arc = true
 
-  s.frameworks = [ 'UIKit',
-                   'Foundation',
-                   'MapKit',
-                   'SafariServices',
+  s.frameworks = [ 'UIKit', 
+                   'Foundation', 
+                   'MapKit', 
+                   'SafariServices', 
                    'SystemConfiguration',
                    'AVFoundation',
                    'CoreGraphics',
@@ -60,14 +58,22 @@ integrates with the Ozone prebid server."
 
   s.subspec 'core' do |core|
     core.source_files = 'PrebidMobile/**/*.{h,m,swift}'
-
-    core.private_header_files = [
-      'PrebidMobile/PrebidMobileRendering/Networking/Parameters/PBMParameterBuilderService.h',
-      'PrebidMobile/PrebidMobileRendering/Prebid+TestExtension.h',
-      'PrebidMobile/PrebidMobileRendering/3dPartyWrappers/OpenMeasurement/PBMOpenMeasurementFriendlyObstructionTypeBridge.h',
-      'PrebidMobile/ConfigurationAndTargeting/InternalUserConsentDataManager.h',
-      'PrebidMobile/PrebidMobileRendering/Networking/Parameters/PBMUserConsentParameterBuilder.h'
+    core.exclude_files = [
+      'PrebidMobile/Package.swift',
+      'PrebidMobile/README-SPM.md'
     ]
-    core.vendored_frameworks = 'Frameworks/OMSDK-Static_Prebidorg.xcframework'
+    
+    core.private_header_files = [
+      'PrebidMobile/Objc/PrivateHeaders/*.h'
+    ]
+    core.vendored_frameworks = 'Frameworks/OMSDK_Prebidorg.xcframework'
   end
+
+  s.pod_target_xcconfig = {
+    'BUILD_LIBRARY_FOR_DISTRIBUTION' => 'YES',
+    'OTHER_LDFLAGS' => '$(inherited) -lObjC -framework OMSDK_Prebidorg',
+    'LD_RUNPATH_SEARCH_PATHS' => '$(inherited) @executable_path/Frameworks',
+    'OTHER_SWIFT_FLAGS' => '$(inherited) -no-verify-emitted-module-interface'
+  }
+
 end
